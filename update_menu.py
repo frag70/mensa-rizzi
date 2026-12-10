@@ -197,9 +197,13 @@ def main() -> None:
     index_path = base_dir / "index.html"
     if index_path.exists():
         html = index_path.read_text(encoding="utf-8")
-        new_block = f"const MENU_DATA = {json.dumps(menu_data, ensure_ascii=False, indent=2)};"
+        new_block = (
+            "// __MENU_DATA_START__\n    const MENU_DATA = "
+            + json.dumps(menu_data, ensure_ascii=False, indent=2)
+            + ";\n    // __MENU_DATA_END__"
+        )
         updated, count = re.subn(
-            r"const MENU_DATA = \{.*?\n\s*\};",
+            r"// __MENU_DATA_START__.*?// __MENU_DATA_END__",
             lambda _: new_block,
             html,
             count=1,

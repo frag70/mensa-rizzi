@@ -1,4 +1,4 @@
-const CACHE_NAME = "mensa-rizzi-v1";
+const CACHE_NAME = "mensa-rizzi-v2";
 const ASSETS = ["./", "./index.html", "./menu_data.json", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", (event) => {
