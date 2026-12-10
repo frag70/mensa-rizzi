@@ -1,0 +1,1369 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mensa ARDiS · Udine Rizzi — Menù di Oggi</title>
+  <meta name="theme-color" content="#1d5c42" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Mensa Rizzi" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --surface: #ffffff;
+      --surface-muted: #eeebe3;
+      --ink: #1c1b18;
+      --ink-muted: #5c584f;
+      --border: #e1dcd0;
+      --accent: #1d5c42;
+      --accent-soft: #e6f2ec;
+      --accent-ink: #14432f;
+      --today: #c4492b;
+      --today-soft: #fbece8;
+
+      --c-bg: #eef2f6; --c-ink: #2c435a; --c-border: #d5dfea;
+      --v-bg: #e7f4ec; --v-ink: #1b5e3a; --v-border: #c3e4d0;
+      --m-bg: #fdf2e4; --m-ink: #8a4b12; --m-border: #f5dbb8;
+      --nml-bg: #e9f3f5; --nml-ink: #145361; --nml-border: #c5e1e7;
+      --pf-bg: #f3edf7; --pf-ink: #553270; --pf-border: #dfd0ea;
+    }
+
+    [data-theme="dark"] {
+      --bg: #141311;
+      --surface: #1e1d1a;
+      --surface-muted: #272521;
+      --ink: #f3f0e8;
+      --ink-muted: #a6a095;
+      --border: #322f29;
+      --accent: #4aa87f;
+      --accent-soft: #173024;
+      --accent-ink: #9be0c0;
+      --today: #e86f52;
+      --today-soft: #361c16;
+
+      --c-bg: #1e2732; --c-ink: #9fc0df; --c-border: #2e3b4c;
+      --v-bg: #172e21; --v-ink: #7fd4a4; --v-border: #244834;
+      --m-bg: #322414; --m-ink: #f2b472; --m-border: #4a351d;
+      --nml-bg: #152b30; --nml-ink: #7ed0de; --nml-border: #21444b;
+      --pf-bg: #291e33; --pf-ink: #c9a8e6; --pf-border: #3e2d4d;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    h1 {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: clamp(28px, 4vw, 40px);
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      font-weight: 700;
+    }
+
+    .subtitle {
+      margin-top: 6px;
+      font-size: 15px;
+      color: var(--ink-muted);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--accent);
+      background: var(--surface-muted);
+    }
+
+    /* Controls: Day Tabs + Filter Pills */
+    .controls {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-top: 22px;
+    }
+
+    .days-bar {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    @media (max-width: 760px) {
+      .days-bar {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .day-tab {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+      text-align: left;
+      transition: border-color 0.15s ease, transform 0.12s ease, background-color 0.15s ease;
+    }
+
+    .day-tab:hover {
+      border-color: var(--accent);
+    }
+
+    .day-tab.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 6px 18px rgba(29, 92, 66, 0.18);
+    }
+
+    .day-tab .day-name {
+      font-size: 14px;
+      font-weight: 700;
+      text-transform: capitalize;
+    }
+
+    .day-tab .day-date {
+      font-size: 12px;
+      opacity: 0.8;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .today-pill {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--today-soft);
+      color: var(--today);
+    }
+
+    .day-tab.active .today-pill {
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-muted);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-pill:hover {
+      color: var(--ink);
+      border-color: var(--ink-muted);
+    }
+
+    .filter-pill.active {
+      background: var(--ink);
+      color: var(--bg);
+      border-color: var(--ink);
+    }
+
+    .search-box {
+      position: relative;
+      min-width: 220px;
+      flex: 0 1 280px;
+    }
+
+    .search-box svg {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--ink-muted);
+      pointer-events: none;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 8px 12px 8px 34px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .search-box input:focus {
+      border-color: var(--accent);
+    }
+
+    /* Notice Banner (e.g., holiday closure) */
+    .notice-banner {
+      margin-top: 16px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: var(--today-soft);
+      border: 1px solid rgba(196, 73, 43, 0.25);
+      color: var(--today);
+      font-size: 13px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Main Grid */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 22px;
+    }
+
+    @media (max-width: 960px) {
+      .menu-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .course-column {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .course-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .course-title {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .course-count {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      background: var(--surface-muted);
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .dish-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .dish-card {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .dish-card:hover {
+      border-color: var(--accent);
+    }
+
+    .dish-card.selected {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    .dish-main {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .dish-name {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.35;
+    }
+
+    .dish-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .line-badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+    }
+
+    .line-C   { background: var(--c-bg); color: var(--c-ink); border-color: var(--c-border); }
+    .line-V   { background: var(--v-bg); color: var(--v-ink); border-color: var(--v-border); }
+    .line-M   { background: var(--m-bg); color: var(--m-ink); border-color: var(--m-border); }
+    .line-NML { background: var(--nml-bg); color: var(--nml-ink); border-color: var(--nml-border); }
+    .line-PF  { background: var(--pf-bg); color: var(--pf-ink); border-color: var(--pf-border); }
+
+    .frozen-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .select-check {
+      flex-shrink: 0;
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      display: grid;
+      place-items: center;
+      margin-top: 2px;
+      color: transparent;
+      transition: all 0.15s ease;
+    }
+
+    .dish-card.selected .select-check {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    /* Tray Builder */
+    .tray-bar {
+      margin-top: 22px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .tray-info h3 {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .tray-info p {
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    .tray-slots {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      flex: 1;
+      justify-content: flex-end;
+    }
+
+    .tray-slot {
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px dashed var(--border);
+      background: var(--bg);
+      font-size: 13px;
+      min-width: 170px;
+    }
+
+    .tray-slot.filled {
+      border-style: solid;
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .tray-slot-label {
+      display: block;
+      font-size: 12px;
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+
+    .tray-slot-value {
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    /* Always Present + Notes */
+    .extras-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 18px;
+      margin-top: 22px;
+    }
+
+    @media (max-width: 860px) {
+      .extras-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .extra-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+    }
+
+    .extra-card h3 {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 18px;
+      margin-bottom: 10px;
+    }
+
+    .always-cols {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    @media (max-width: 640px) {
+      .always-cols {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .always-cols h4 {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .always-cols ul {
+      list-style: none;
+      font-size: 13px;
+      color: var(--ink-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .legend-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .empty-state {
+      padding: 20px 12px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--ink-muted);
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+    }
+
+    .footer-note {
+      margin-top: 24px;
+      font-size: 12px;
+      color: var(--ink-muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div>
+        <div class="brand-meta">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>
+          </svg>
+          <span>ARDiS FVG · Polo Universitario dei Rizzi (Udine)</span>
+        </div>
+        <h1 id="page-title">Menù di Oggi</h1>
+        <p class="subtitle" id="week-subtitle">Menù Autunno — Menù Ordinario · 4ª Settimana (7 – 11 dicembre 2026)</p>
+      </div>
+
+      <div class="topbar-actions">
+        <a class="btn-ghost" id="pdf-link" href="https://www.ardis.fvg.it/upload/schede/1796368596.pdf" target="_blank" rel="noopener noreferrer">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>
+          </svg>
+          PDF Ufficiale
+        </a>
+        <button class="btn-ghost" id="theme-toggle" type="button" aria-label="Cambia tema chiaro/scuro">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
+          </svg>
+          Tema
+        </button>
+      </div>
+    </header>
+
+    <section class="controls" aria-label="Selezione giorno e filtri">
+      <div class="days-bar" id="days-bar" role="tablist"></div>
+
+      <div class="filter-row">
+        <div class="filter-pills" id="filter-pills">
+          <button class="filter-pill active" data-line="ALL" type="button">Tutte le linee</button>
+          <button class="filter-pill" data-line="C" type="button">Classica (C)</button>
+          <button class="filter-pill" data-line="V" type="button">Vegetariana (V)</button>
+          <button class="filter-pill" data-line="M" type="button">Minestra (M)</button>
+          <button class="filter-pill" data-line="NML" type="button">NutriMed (NML)</button>
+          <button class="filter-pill" data-line="PF" type="button">Piatto Freddo (PF)</button>
+        </div>
+
+        <div class="search-box">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+          </svg>
+          <input type="search" id="search-input" placeholder="Cerca piatto o ingrediente..." aria-label="Cerca piatto" />
+        </div>
+      </div>
+    </section>
+
+    <div id="notice-slot"></div>
+
+    <main class="menu-grid" id="menu-grid"></main>
+
+    <section class="tray-bar" aria-label="Componi il tuo vassoio">
+      <div class="tray-info">
+        <h3>Il tuo vassoio</h3>
+        <p>Clicca sui piatti sopra per comporre la tua combinazione di oggi.</p>
+      </div>
+      <div class="tray-slots" id="tray-slots"></div>
+    </section>
+
+    <section class="extras-grid">
+      <div class="extra-card">
+        <h3>Sempre presenti (tutti i giorni)</h3>
+        <div class="always-cols">
+          <div>
+            <h4>Primi</h4>
+            <ul>
+              <li>Pasta/riso burro e parmigiano</li>
+              <li>Pasta/riso all'olio</li>
+              <li>Pasta/riso al pomodoro</li>
+              <li>Pasta/riso al ragù</li>
+            </ul>
+          </div>
+          <div>
+            <h4>Secondi</h4>
+            <ul>
+              <li>Petto di pollo o tacchino ai ferri</li>
+              <li>Fettina di suino o bovino ai ferri</li>
+              <li>Mozzarella, stracchino o formaggio spalmabile</li>
+            </ul>
+          </div>
+          <div>
+            <h4>Contorni</h4>
+            <ul>
+              <li>Patate all'olio</li>
+              <li>Carote all'olio</li>
+              <li>Insalata verde</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="extra-card">
+        <h3>Legenda linee &amp; note</h3>
+        <div class="legend-list">
+          <div class="legend-item"><span class="line-badge line-C">C</span> Linea Classica</div>
+          <div class="legend-item"><span class="line-badge line-V">V</span> Linea Vegetariana</div>
+          <div class="legend-item"><span class="line-badge line-M">M</span> Minestra</div>
+          <div class="legend-item"><span class="line-badge line-NML">NML</span> NutriMed Line (Mediterranea)</div>
+          <div class="legend-item"><span class="line-badge line-PF">PF</span> Piatto Freddo</div>
+          <div class="legend-item" style="margin-top: 4px;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93 4.93 19.07"/></svg>
+            <span><strong>*</strong> Prodotto surgelato / abbattuto all'origine</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer-note">
+      <span>Inclusi giornalmente: 2 tipologie di frutta fresca di stagione o yogurt, pane (all'olio o integrale) o grissini o crackers.</span>
+      <span>Fonte: ARDiS FVG · Via delle Scienze 208, Udine</span>
+    </footer>
+  </div>
+
+  <script>
+    const MENU_DATA = {
+  "title": "MENÙ AUTUNNO - MENÙ ORDINARIO · 4a SETTIMANA (Men&ugrave; 7 - 11 dicembre)",
+  "pdfUrl": "https://www.ardis.fvg.it/upload/schede/1796368596.pdf",
+  "days": [
+    {
+      "iso": "2026-12-07",
+      "dayName": "Lunedì",
+      "shortDate": "7 dic",
+      "notice": null,
+      "primi": [
+        {
+          "line": "C",
+          "name": "Pasta gorgonzola",
+          "frozen": false
+        },
+        {
+          "line": "C",
+          "name": "Pasta al ragù",
+          "frozen": false
+        },
+        {
+          "line": "V",
+          "name": "Risotto ai funghi",
+          "frozen": true
+        },
+        {
+          "line": "M",
+          "name": "Zuppa di porri e patate",
+          "frozen": false
+        },
+        {
+          "line": "NML",
+          "name": "Cous cous alle verdure",
+          "frozen": false
+        }
+      ],
+      "secondi": [
+        {
+          "line": "C",
+          "name": "Platessa gratinata",
+          "frozen": true
+        },
+        {
+          "line": "C",
+          "name": "Petto di pollo ai ferri",
+          "frozen": false
+        },
+        {
+          "line": "V",
+          "name": "Polpettine di lenticchie",
+          "frozen": false
+        },
+        {
+          "line": "NML",
+          "name": "Omelette al formaggio",
+          "frozen": false
+        },
+        {
+          "line": "PF",
+          "name": "Affettati misti: Prosciutto Crudo e Prosciutto Cotto",
+          "frozen": false
+        }
+      ],
+      "contorni": [
+        {
+          "line": "C",
+          "name": "Patate in umido",
+          "frozen": false
+        },
+        {
+          "line": "C",
+          "name": "Broccoli ripassati",
+          "frozen": false
+        },
+        {
+          "line": "V",
+          "name": "Carote julienne",
+          "frozen": false
+        },
+        {
+          "line": "NML",
+          "name": "Zucca al forno",
+          "frozen": false
+        },
+        {
+          "line": "PF",
+          "name": "Insalata a foglia e carote julienne",
+          "frozen": false
+        }
+      ]
+    },
+    {
+      "iso": "2026-12-08",
+      "dayName": "Martedì",
+      "shortDate": "8 dic",
+      "notice": null,
+      "primi": [
+        {
+          "line": "C",
+          "name": "Pasta speck e broccoli",
+          "frozen": true
+        },
+        {
+          "line": "C",
+          "name": "Pasta aglio olio e peperoncino",
+          "frozen": false
+        },
+        {
+          "line": "V",
+          "name": "Risotto ai quattro formaggi",
+          "frozen": false
+        },
+        {
+          "line": "M",
+          "name": "Crema di Piselli",
+          "frozen": true
+        },
+        {
+          "line": "NML",
+          "name": "Cannellone ricotta e spinaci",
+          "frozen": true
+        }
+      ],
+      "secondi": [
+        {
+          "line": "C",
+          "name": "Arrosto di tacchino alle erbe",
+          "frozen": false
+        },
+        {
+          "line": "C",
+          "name": "Cotoletta alla milanese",
+          "frozen": false
+        },
+        {
+          "line": "V",
+          "name": "Fagioli all’uccelletto",
+          "frozen": false
+        },
+        {
+          "line": "NML",
+          "name": "Sformatino di zucca",
+          "frozen": false
+        },
+        {
+          "line": "PF",
+          "name": "Affettati misti: Speck e Salame Milano",
+          "frozen": false
+        }
+      ],
+      "contorni": [
+        {
+          "line": "C",
+          "name": "Carote prezzemolate",
+          "frozen": false
+        },
+        {
+          "line": "C",
+          "name": "Patate al forno",
+          "frozen": false
+        },
+        {
+          "line": "V",
+          "name": "Spinaci in padella",
+          "frozen": true
+        },
+        {
+          "line": "NML",
+          "name": "Fagiolini al pomodoro",
+          "frozen": true
+        },
+        {
+          "line": "PF",
+          "name": "Finocchi julienne e insalata a foglia     NML   NutriMed Line (linea Mediterranea)",
+          "frozen": false
+        }
+      ]
+    },
+    {
+      "iso": "2026-12-09",
+      "dayName": "Mercoledì",
+      "shortDate": "9 dic",
+      "notice": null,
+      "primi": [
+        {
+          "line": "C",
+          "name": "Pasta zucca e salsiccia",
+          "frozen": false
+        },
+        {
+          "line": "C",
+          "name": "Risotto cozze e gamberi",
+          "frozen": true
+        },
+        {
+          "line": "V",
+          "name": "Gnocchi alla sorrentina",
+          "frozen": false
+        },
+        {
+          "line": "M",
+          "name": "Crema di carote",
+          "frozen": false
+        },
+        {
+          "line": "NML",
+          "name": "Pasta all’amatriciana",
+          "frozen": false
+        }
+      ],
+      "secondi": [
+        {
+          "line": "C",
+          "name": "Lonza alla salvia",
+          "frozen": false
+        },
+        {
+          "line": "C",
+          "name": "Salmone al forno",
+          "frozen": false
+        },
+        {
+          "line": "V",
+          "name": "Polpettine di ceci",
+          "frozen": true
+        },
+        {
+          "line": "NML",
+          "name": "Frittata di cipolle",
+          "frozen": false
+        },
+        {
+          "line": "PF",
+          "name": "Affettati misti: Prosciutto Cotto e Salame Milano",
+          "frozen": false
+        }
+      ],
+      "contorni": [
+        {
+          "line": "C",
+          "name": "Patate lesse",
+          "frozen": false
+        },
+        {
+          "line": "C",
+          "name": "Finocchi gratinati",
+          "frozen": true
+        },
+        {
+          "line": "V",
+          "name": "Cicoria ripassata",
+          "frozen": true
+        },
+        {
+          "line": "NML",
+          "name": "Radicchio al forno",
+          "frozen": false
+        },
+        {
+          "line": "PF",
+          "name": "Insalata mista",
+          "frozen": false
+        }
+      ]
+    },
+    {
+      "iso": "2026-12-10",
+      "dayName": "Giovedì",
+      "shortDate": "10 dic",
+      "notice": null,
+      "primi": [
+        {
+          "line": "C",
+          "name": "Spaghetti alla marinara",
+          "frozen": true
+        },
+        {
+          "line": "C",
+          "name": "Pasta al tonno",
+          "frozen": false
+        },
+        {
+          "line": "V",
+          "name": "Risotto con piselli",
+          "frozen": true
+        },
+        {
+          "line": "M",
+          "name": "Minestra di patate",
+          "frozen": false
+        },
+        {
+          "line": "C",
+          "name": "Pasta al ragù",
+          "frozen": false
+        }
+      ],
+      "secondi": [
+        {
+          "line": "C",
+          "name": "Cosce di pollo al forno",
+          "frozen": false
+        },
+        {
+          "line": "C",
+          "name": "Filetto di trota al forno",
+          "frozen": true
+        },
+        {
+          "line": "V",
+          "name": "Frittata con verdure",
+          "frozen": false
+        },
+        {
+          "line": "NML",
+          "name": "Torta salata zucca e funghi",
+          "frozen": true
+        },
+        {
+          "line": "PF",
+          "name": "Affettati misti: Prosciutto Crudo e Salame Milano",
+          "frozen": false
+        }
+      ],
+      "contorni": [
+        {
+          "line": "C",
+          "name": "Patate prezzemolate",
+          "frozen": false
+        },
+        {
+          "line": "C",
+          "name": "Fagiolini all’agro",
+          "frozen": true
+        },
+        {
+          "line": "V",
+          "name": "Piselli stufati",
+          "frozen": true
+        },
+        {
+          "line": "NML",
+          "name": "Cavolfiore gratinato",
+          "frozen": true
+        },
+        {
+          "line": "PF",
+          "name": "Insalatina a foglia e carote julienne",
+          "frozen": false
+        }
+      ]
+    },
+    {
+      "iso": "2026-12-11",
+      "dayName": "Venerdì",
+      "shortDate": "11 dic",
+      "notice": null,
+      "primi": [
+        {
+          "line": "C",
+          "name": "Pasta all’aglione",
+          "frozen": false
+        },
+        {
+          "line": "C",
+          "name": "Pasta al ragù",
+          "frozen": false
+        },
+        {
+          "line": "V",
+          "name": "Zuppa di ceci",
+          "frozen": false
+        },
+        {
+          "line": "M",
+          "name": "Crema di funghi",
+          "frozen": false
+        },
+        {
+          "line": "NML",
+          "name": "Tortellini panna e prosciutto",
+          "frozen": false
+        }
+      ],
+      "secondi": [
+        {
+          "line": "C",
+          "name": "Petto di pollo ai ferri",
+          "frozen": false
+        },
+        {
+          "line": "C",
+          "name": "Merluzzo alla livornese",
+          "frozen": true
+        },
+        {
+          "line": "V",
+          "name": "Tortino di patate e formaggio",
+          "frozen": false
+        },
+        {
+          "line": "NML",
+          "name": "Spezzatino di manzo",
+          "frozen": false
+        },
+        {
+          "line": "PF",
+          "name": "Affettati misti: Prosciutto Cotto e Speck",
+          "frozen": false
+        }
+      ],
+      "contorni": [
+        {
+          "line": "C",
+          "name": "Patate al forno",
+          "frozen": false
+        },
+        {
+          "line": "C",
+          "name": "Bieta all’olio",
+          "frozen": true
+        },
+        {
+          "line": "V",
+          "name": "Carote prezzemolate",
+          "frozen": false
+        },
+        {
+          "line": "NML",
+          "name": "Radicchio",
+          "frozen": false
+        },
+        {
+          "line": "PF",
+          "name": "Insalatina a foglia e finocchi julienne",
+          "frozen": false
+        }
+      ]
+    }
+  ]
+};
+
+    function getTodayIso() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, "0");
+      const d = String(now.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
+    const todayIso = getTodayIso();
+    let activeDayIso = MENU_DATA.days.some(d => d.iso === todayIso)
+      ? todayIso
+      : MENU_DATA.days[3].iso;
+    let activeLine = "ALL";
+    let searchQuery = "";
+    const tray = { primi: null, secondi: null, contorni: null };
+
+    function renderDays() {
+      const bar = document.getElementById("days-bar");
+      bar.innerHTML = MENU_DATA.days.map(day => {
+        const isToday = day.iso === todayIso;
+        const isActive = day.iso === activeDayIso;
+        return `
+          <button
+            class="day-tab ${isActive ? "active" : ""}"
+            data-iso="${day.iso}"
+            role="tab"
+            aria-selected="${isActive}"
+            type="button"
+          >
+            ${isToday ? '<span class="today-pill">Oggi</span>' : ""}
+            <span class="day-name">${day.dayName}</span>
+            <span class="day-date">${day.shortDate}</span>
+          </button>
+        `;
+      }).join("");
+
+      bar.querySelectorAll(".day-tab").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeDayIso = btn.dataset.iso;
+          tray.primi = null;
+          tray.secondi = null;
+          tray.contorni = null;
+          renderAll();
+        });
+      });
+    }
+
+    function renderTitleAndNotice(day) {
+      const titleEl = document.getElementById("page-title");
+      const isToday = day.iso === todayIso;
+      titleEl.textContent = isToday
+        ? `Menù di Oggi · ${day.dayName} ${day.shortDate}`
+        : `Menù di ${day.dayName} ${day.shortDate}`;
+
+      const noticeSlot = document.getElementById("notice-slot");
+      if (day.notice) {
+        noticeSlot.innerHTML = `
+          <div class="notice-banner" role="status">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+            </svg>
+            <span>${day.notice}</span>
+          </div>
+        `;
+      } else {
+        noticeSlot.innerHTML = "";
+      }
+    }
+
+    function filterDishes(list) {
+      const q = searchQuery.trim().toLowerCase();
+      return list.filter(item => {
+        const lineMatch = activeLine === "ALL" || item.line === activeLine;
+        const textMatch = !q || item.name.toLowerCase().includes(q);
+        return lineMatch && textMatch;
+      });
+    }
+
+    function renderMenu(day) {
+      const courses = [
+        { key: "primi", label: "Primi Piatti" },
+        { key: "secondi", label: "Secondi Piatti" },
+        { key: "contorni", label: "Contorni" }
+      ];
+
+      const grid = document.getElementById("menu-grid");
+      grid.innerHTML = courses.map(course => {
+        const items = filterDishes(day[course.key]);
+        const cardsHtml = items.length
+          ? items.map(item => {
+              const isSelected = tray[course.key] === item.name;
+              return `
+                <div
+                  class="dish-card ${isSelected ? "selected" : ""}"
+                  data-course="${course.key}"
+                  data-name="${item.name.replace(/"/g, "&quot;")}"
+                  role="button"
+                  tabindex="0"
+                >
+                  <div class="dish-main">
+                    <div class="dish-name">${item.name}</div>
+                    <div class="dish-meta">
+                      <span class="line-badge line-${item.line}">${item.line} · ${LINE_NAMES[item.line]}</span>
+                      ${item.frozen ? `
+                        <span class="frozen-tag" title="Prodotto surgelato/abbattuto all'origine">
+                          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93 4.93 19.07"/></svg>
+                          *
+                        </span>
+                      ` : ""}
+                    </div>
+                  </div>
+                  <div class="select-check" aria-hidden="true">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                  </div>
+                </div>
+              `;
+            }).join("")
+          : `<div class="empty-state">Nessun piatto trovato con i filtri attuali.</div>`;
+
+        return `
+          <section class="course-column">
+            <div class="course-header">
+              <h2 class="course-title">${course.label}</h2>
+              <span class="course-count">${items.length}</span>
+            </div>
+            <div class="dish-list">${cardsHtml}</div>
+          </section>
+        `;
+      }).join("");
+
+      grid.querySelectorAll(".dish-card").forEach(card => {
+        const toggle = () => {
+          const { course, name } = card.dataset;
+          tray[course] = tray[course] === name ? null : name;
+          renderMenu(day);
+          renderTray();
+        };
+        card.addEventListener("click", toggle);
+        card.addEventListener("keydown", e => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            toggle();
+          }
+        });
+      });
+    }
+
+    function renderTray() {
+      const slots = [
+        { key: "primi", label: "Primo" },
+        { key: "secondi", label: "Secondo" },
+        { key: "contorni", label: "Contorno" }
+      ];
+      document.getElementById("tray-slots").innerHTML = slots.map(s => {
+        const val = tray[s.key];
+        return `
+          <div class="tray-slot ${val ? "filled" : ""}">
+            <span class="tray-slot-label">${s.label}</span>
+            <span class="tray-slot-value">${val || "Seleziona..."}</span>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderAll() {
+      const day = MENU_DATA.days.find(d => d.iso === activeDayIso) || MENU_DATA.days[0];
+      renderDays();
+      renderTitleAndNotice(day);
+      renderMenu(day);
+      renderTray();
+    }
+
+    document.getElementById("filter-pills").addEventListener("click", e => {
+      const btn = e.target.closest(".filter-pill");
+      if (!btn) return;
+      activeLine = btn.dataset.line;
+      document.querySelectorAll(".filter-pill").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderAll();
+    });
+
+    document.getElementById("search-input").addEventListener("input", e => {
+      searchQuery = e.target.value;
+      renderAll();
+    });
+
+    const themeBtn = document.getElementById("theme-toggle");
+    themeBtn.addEventListener("click", () => {
+      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+      document.documentElement.setAttribute("data-theme", isDark ? "light" : "dark");
+    });
+
+    renderAll();
+
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    }
+
+    fetch("./menu_data.json", { cache: "no-store" })
+      .then(r => (r.ok ? r.json() : null))
+      .then(fresh => {
+        if (!fresh || !Array.isArray(fresh.days) || !fresh.days.length) return;
+        Object.assign(MENU_DATA, fresh);
+        if (fresh.title) {
+          document.getElementById("week-subtitle").textContent = fresh.title.replace(/&ugrave;/g, "ù");
+        }
+        if (fresh.pdfUrl) {
+          document.getElementById("pdf-link").href = fresh.pdfUrl;
+        }
+        if (MENU_DATA.days.some(d => d.iso === todayIso)) {
+          activeDayIso = todayIso;
+        }
+        renderAll();
+      })
+      .catch(() => {});
+  </script>
+</body>
+</html>

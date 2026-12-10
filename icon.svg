@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#1d5c42"/>
+  <circle cx="256" cy="256" r="154" fill="none" stroke="#f6f4ef" stroke-width="18" opacity="0.28"/>
+  <circle cx="256" cy="256" r="112" fill="none" stroke="#f6f4ef" stroke-width="10" opacity="0.18"/>
+  <g fill="none" stroke="#f6f4ef" stroke-width="22" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Fork -->
+    <path d="M196 150v68c0 20 14 34 32 34v110"/>
+    <path d="M176 150v58c0 16 10 26 20 26"/>
+    <path d="M216 150v58c0 16-10 26-20 26"/>
+    <!-- Knife -->
+    <path d="M312 362V150c28 16 42 54 42 96 0 24-12 40-42 44"/>
+  </g>
+</svg>

@@ -1,0 +1,35 @@
+name: Aggiorna Menù Mensa Rizzi
+
+on:
+  schedule:
+    # Ogni lunedì e martedì alle 06:00 UTC (07:00/08:00 ora italiana)
+    - cron: "0 6 * * 1,2"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-menu:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install poppler-utils (pdftotext)
+        run: sudo apt-get update && sudo apt-get install -y poppler-utils
+
+      - name: Fetch and parse latest ARDiS Rizzi menu
+        run: python3 update_menu.py
+
+      - name: Commit and push if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          if ! git diff --quiet menu_data.json index.html; then
+            git add menu_data.json index.html
+            git commit -m "Aggiorna menù settimanale Mensa Rizzi"
+            git push
+          else
+            echo "Nessun aggiornamento disponibile."
+          fi

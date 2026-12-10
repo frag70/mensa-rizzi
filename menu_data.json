@@ -1,0 +1,441 @@
+{
+  "title": "MENÙ AUTUNNO - MENÙ ORDINARIO · 4a SETTIMANA (Men&ugrave; 7 - 11 dicembre)",
+  "pdfUrl": "https://www.ardis.fvg.it/upload/schede/1796368596.pdf",
+  "days": [
+    {
+      "iso": "2026-12-07",
+      "dayName": "Lunedì",
+      "shortDate": "7 dic",
+      "notice": null,
+      "primi": [
+        {
+          "line": "C",
+          "name": "Pasta gorgonzola",
+          "frozen": false
+        },
+        {
+          "line": "C",
+          "name": "Pasta al ragù",
+          "frozen": false
+        },
+        {
+          "line": "V",
+          "name": "Risotto ai funghi",
+          "frozen": true
+        },
+        {
+          "line": "M",
+          "name": "Zuppa di porri e patate",
+          "frozen": false
+        },
+        {
+          "line": "NML",
+          "name": "Cous cous alle verdure",
+          "frozen": false
+        }
+      ],
+      "secondi": [
+        {
+          "line": "C",
+          "name": "Platessa gratinata",
+          "frozen": true
+        },
+        {
+          "line": "C",
+          "name": "Petto di pollo ai ferri",
+          "frozen": false
+        },
+        {
+          "line": "V",
+          "name": "Polpettine di lenticchie",
+          "frozen": false
+        },
+        {
+          "line": "NML",
+          "name": "Omelette al formaggio",
+          "frozen": false
+        },
+        {
+          "line": "PF",
+          "name": "Affettati misti: Prosciutto Crudo e Prosciutto Cotto",
+          "frozen": false
+        }
+      ],
+      "contorni": [
+        {
+          "line": "C",
+          "name": "Patate in umido",
+          "frozen": false
+        },
+        {
+          "line": "C",
+          "name": "Broccoli ripassati",
+          "frozen": false
+        },
+        {
+          "line": "V",
+          "name": "Carote julienne",
+          "frozen": false
+        },
+        {
+          "line": "NML",
+          "name": "Zucca al forno",
+          "frozen": false
+        },
+        {
+          "line": "PF",
+          "name": "Insalata a foglia e carote julienne",
+          "frozen": false
+        }
+      ]
+    },
+    {
+      "iso": "2026-12-08",
+      "dayName": "Martedì",
+      "shortDate": "8 dic",
+      "notice": null,
+      "primi": [
+        {
+          "line": "C",
+          "name": "Pasta speck e broccoli",
+          "frozen": true
+        },
+        {
+          "line": "C",
+          "name": "Pasta aglio olio e peperoncino",
+          "frozen": false
+        },
+        {
+          "line": "V",
+          "name": "Risotto ai quattro formaggi",
+          "frozen": false
+        },
+        {
+          "line": "M",
+          "name": "Crema di Piselli",
+          "frozen": true
+        },
+        {
+          "line": "NML",
+          "name": "Cannellone ricotta e spinaci",
+          "frozen": true
+        }
+      ],
+      "secondi": [
+        {
+          "line": "C",
+          "name": "Arrosto di tacchino alle erbe",
+          "frozen": false
+        },
+        {
+          "line": "C",
+          "name": "Cotoletta alla milanese",
+          "frozen": false
+        },
+        {
+          "line": "V",
+          "name": "Fagioli all’uccelletto",
+          "frozen": false
+        },
+        {
+          "line": "NML",
+          "name": "Sformatino di zucca",
+          "frozen": false
+        },
+        {
+          "line": "PF",
+          "name": "Affettati misti: Speck e Salame Milano",
+          "frozen": false
+        }
+      ],
+      "contorni": [
+        {
+          "line": "C",
+          "name": "Carote prezzemolate",
+          "frozen": false
+        },
+        {
+          "line": "C",
+          "name": "Patate al forno",
+          "frozen": false
+        },
+        {
+          "line": "V",
+          "name": "Spinaci in padella",
+          "frozen": true
+        },
+        {
+          "line": "NML",
+          "name": "Fagiolini al pomodoro",
+          "frozen": true
+        },
+        {
+          "line": "PF",
+          "name": "Finocchi julienne e insalata a foglia     NML   NutriMed Line (linea Mediterranea)",
+          "frozen": false
+        }
+      ]
+    },
+    {
+      "iso": "2026-12-09",
+      "dayName": "Mercoledì",
+      "shortDate": "9 dic",
+      "notice": null,
+      "primi": [
+        {
+          "line": "C",
+          "name": "Pasta zucca e salsiccia",
+          "frozen": false
+        },
+        {
+          "line": "C",
+          "name": "Risotto cozze e gamberi",
+          "frozen": true
+        },
+        {
+          "line": "V",
+          "name": "Gnocchi alla sorrentina",
+          "frozen": false
+        },
+        {
+          "line": "M",
+          "name": "Crema di carote",
+          "frozen": false
+        },
+        {
+          "line": "NML",
+          "name": "Pasta all’amatriciana",
+          "frozen": false
+        }
+      ],
+      "secondi": [
+        {
+          "line": "C",
+          "name": "Lonza alla salvia",
+          "frozen": false
+        },
+        {
+          "line": "C",
+          "name": "Salmone al forno",
+          "frozen": false
+        },
+        {
+          "line": "V",
+          "name": "Polpettine di ceci",
+          "frozen": true
+        },
+        {
+          "line": "NML",
+          "name": "Frittata di cipolle",
+          "frozen": false
+        },
+        {
+          "line": "PF",
+          "name": "Affettati misti: Prosciutto Cotto e Salame Milano",
+          "frozen": false
+        }
+      ],
+      "contorni": [
+        {
+          "line": "C",
+          "name": "Patate lesse",
+          "frozen": false
+        },
+        {
+          "line": "C",
+          "name": "Finocchi gratinati",
+          "frozen": true
+        },
+        {
+          "line": "V",
+          "name": "Cicoria ripassata",
+          "frozen": true
+        },
+        {
+          "line": "NML",
+          "name": "Radicchio al forno",
+          "frozen": false
+        },
+        {
+          "line": "PF",
+          "name": "Insalata mista",
+          "frozen": false
+        }
+      ]
+    },
+    {
+      "iso": "2026-12-10",
+      "dayName": "Giovedì",
+      "shortDate": "10 dic",
+      "notice": null,
+      "primi": [
+        {
+          "line": "C",
+          "name": "Spaghetti alla marinara",
+          "frozen": true
+        },
+        {
+          "line": "C",
+          "name": "Pasta al tonno",
+          "frozen": false
+        },
+        {
+          "line": "V",
+          "name": "Risotto con piselli",
+          "frozen": true
+        },
+        {
+          "line": "M",
+          "name": "Minestra di patate",
+          "frozen": false
+        },
+        {
+          "line": "C",
+          "name": "Pasta al ragù",
+          "frozen": false
+        }
+      ],
+      "secondi": [
+        {
+          "line": "C",
+          "name": "Cosce di pollo al forno",
+          "frozen": false
+        },
+        {
+          "line": "C",
+          "name": "Filetto di trota al forno",
+          "frozen": true
+        },
+        {
+          "line": "V",
+          "name": "Frittata con verdure",
+          "frozen": false
+        },
+        {
+          "line": "NML",
+          "name": "Torta salata zucca e funghi",
+          "frozen": true
+        },
+        {
+          "line": "PF",
+          "name": "Affettati misti: Prosciutto Crudo e Salame Milano",
+          "frozen": false
+        }
+      ],
+      "contorni": [
+        {
+          "line": "C",
+          "name": "Patate prezzemolate",
+          "frozen": false
+        },
+        {
+          "line": "C",
+          "name": "Fagiolini all’agro",
+          "frozen": true
+        },
+        {
+          "line": "V",
+          "name": "Piselli stufati",
+          "frozen": true
+        },
+        {
+          "line": "NML",
+          "name": "Cavolfiore gratinato",
+          "frozen": true
+        },
+        {
+          "line": "PF",
+          "name": "Insalatina a foglia e carote julienne",
+          "frozen": false
+        }
+      ]
+    },
+    {
+      "iso": "2026-12-11",
+      "dayName": "Venerdì",
+      "shortDate": "11 dic",
+      "notice": null,
+      "primi": [
+        {
+          "line": "C",
+          "name": "Pasta all’aglione",
+          "frozen": false
+        },
+        {
+          "line": "C",
+          "name": "Pasta al ragù",
+          "frozen": false
+        },
+        {
+          "line": "V",
+          "name": "Zuppa di ceci",
+          "frozen": false
+        },
+        {
+          "line": "M",
+          "name": "Crema di funghi",
+          "frozen": false
+        },
+        {
+          "line": "NML",
+          "name": "Tortellini panna e prosciutto",
+          "frozen": false
+        }
+      ],
+      "secondi": [
+        {
+          "line": "C",
+          "name": "Petto di pollo ai ferri",
+          "frozen": false
+        },
+        {
+          "line": "C",
+          "name": "Merluzzo alla livornese",
+          "frozen": true
+        },
+        {
+          "line": "V",
+          "name": "Tortino di patate e formaggio",
+          "frozen": false
+        },
+        {
+          "line": "NML",
+          "name": "Spezzatino di manzo",
+          "frozen": false
+        },
+        {
+          "line": "PF",
+          "name": "Affettati misti: Prosciutto Cotto e Speck",
+          "frozen": false
+        }
+      ],
+      "contorni": [
+        {
+          "line": "C",
+          "name": "Patate al forno",
+          "frozen": false
+        },
+        {
+          "line": "C",
+          "name": "Bieta all’olio",
+          "frozen": true
+        },
+        {
+          "line": "V",
+          "name": "Carote prezzemolate",
+          "frozen": false
+        },
+        {
+          "line": "NML",
+          "name": "Radicchio",
+          "frozen": false
+        },
+        {
+          "line": "PF",
+          "name": "Insalatina a foglia e finocchi julienne",
+          "frozen": false
+        }
+      ]
+    }
+  ]
+}
