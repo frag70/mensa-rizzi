@@ -603,7 +603,13 @@
       </div>
 
       <div class="topbar-actions">
-        <a class="btn-ghost" id="pdf-link" href="https://www.ardis.fvg.it/upload/schede/1796368596.pdf" target="_blank" rel="noopener noreferrer">
+        <button class="btn-ghost" id="refresh-btn" type="button" aria-label="Aggiorna menù">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/>
+          </svg>
+          Aggiorna
+        </button>
+        <a class="btn-ghost" id="pdf-link" href="https://www.ardis.fvg.it/upload/schede/1796973080.pdf" target="_blank" rel="noopener noreferrer">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>
           </svg>
@@ -709,38 +715,386 @@
   <script>
     // __MENU_DATA_START__
     const MENU_DATA = {
-  "title": "MENÙ AUTUNNO - MENÙ ORDINARIO · 4a SETTIMANA (Men&ugrave; 7 - 11 dicembre)",
-  "pdfUrl": "https://www.ardis.fvg.it/upload/schede/1796368596.pdf",
+  "title": "MENÙ AUTUNNO - MENÙ ORDINARIO · 1a SETTIMANA (Menù 14 - 18 dicembre)",
+  "pdfUrl": "https://www.ardis.fvg.it/upload/schede/1796973080.pdf",
   "days": [
     {
-      "iso": "2026-12-07",
+      "iso": "2026-12-14",
       "dayName": "Lunedì",
-      "shortDate": "7 dic",
+      "shortDate": "14 dic",
       "notice": null,
       "primi": [
         {
           "line": "C",
-          "name": "Pasta gorgonzola",
+          "name": "Pasta all'arrabbiata",
           "frozen": false
         },
+        {
+          "line": "C",
+          "name": "Pasta broccoli e salsiccia",
+          "frozen": false
+        },
+        {
+          "line": "V",
+          "name": "Risotto ai porri",
+          "frozen": false
+        },
+        {
+          "line": "M",
+          "name": "Zuppa di patate",
+          "frozen": false
+        },
+        {
+          "line": "NML",
+          "name": "Pasta al ragù",
+          "frozen": false
+        }
+      ],
+      "secondi": [
+        {
+          "line": "C",
+          "name": "Pollo alla paprika",
+          "frozen": false
+        },
+        {
+          "line": "C",
+          "name": "Wurstel al forno",
+          "frozen": false
+        },
+        {
+          "line": "V",
+          "name": "Burger vegetale",
+          "frozen": true
+        },
+        {
+          "line": "NML",
+          "name": "Platessa al limone e capperi",
+          "frozen": true
+        },
+        {
+          "line": "PF",
+          "name": "Affettato misto: Prosciutto crudo e salame Milano",
+          "frozen": false
+        }
+      ],
+      "contorni": [
+        {
+          "line": "C",
+          "name": "Bieta al vapore",
+          "frozen": true
+        },
+        {
+          "line": "C",
+          "name": "Finocchi stufati",
+          "frozen": false
+        },
+        {
+          "line": "V",
+          "name": "Patate in umido",
+          "frozen": false
+        },
+        {
+          "line": "NML",
+          "name": "Piselli al tegame",
+          "frozen": true
+        },
+        {
+          "line": "PF",
+          "name": "Radicchio in insalata",
+          "frozen": false
+        }
+      ]
+    },
+    {
+      "iso": "2026-12-15",
+      "dayName": "Martedì",
+      "shortDate": "15 dic",
+      "notice": null,
+      "primi": [
+        {
+          "line": "C",
+          "name": "Pasta al tonno",
+          "frozen": false
+        },
+        {
+          "line": "C",
+          "name": "Spaghetti all’aglione",
+          "frozen": false
+        },
+        {
+          "line": "V",
+          "name": "Zuppa di ceci",
+          "frozen": false
+        },
+        {
+          "line": "M",
+          "name": "Vellutata di cipolle",
+          "frozen": false
+        },
+        {
+          "line": "NML",
+          "name": "Ravioli al pomodoro",
+          "frozen": false
+        }
+      ],
+      "secondi": [
+        {
+          "line": "C",
+          "name": "Lonza di maiale ai funghi",
+          "frozen": true
+        },
+        {
+          "line": "C",
+          "name": "Salmone alla piastra",
+          "frozen": false
+        },
+        {
+          "line": "V",
+          "name": "Fagioli all’uccelletto",
+          "frozen": false
+        },
+        {
+          "line": "NML",
+          "name": "Frittata cipolla e patate",
+          "frozen": false
+        },
+        {
+          "line": "PF",
+          "name": "Affettato misto: Prosciutto cotto e speck",
+          "frozen": false
+        }
+      ],
+      "contorni": [
+        {
+          "line": "C",
+          "name": "Spinaci saltati",
+          "frozen": true
+        },
+        {
+          "line": "C",
+          "name": "Patate al forno",
+          "frozen": false
+        },
+        {
+          "line": "V",
+          "name": "Cavolfiore gratinato",
+          "frozen": false
+        },
+        {
+          "line": "NML",
+          "name": "Zucca al forno",
+          "frozen": false
+        },
+        {
+          "line": "PF",
+          "name": "Insalata mista",
+          "frozen": false
+        }
+      ]
+    },
+    {
+      "iso": "2026-12-16",
+      "dayName": "Mercoledì",
+      "shortDate": "16 dic",
+      "notice": null,
+      "primi": [
+        {
+          "line": "C",
+          "name": "Lasagne ai funghi",
+          "frozen": true
+        },
+        {
+          "line": "C",
+          "name": "Pasta con speck e radicchio",
+          "frozen": true
+        },
+        {
+          "line": "V",
+          "name": "Riso patate e verza",
+          "frozen": false
+        },
+        {
+          "line": "M",
+          "name": "Crema di piselli",
+          "frozen": true
+        },
+        {
+          "line": "NML",
+          "name": "Cous cous alle verdure",
+          "frozen": false
+        }
+      ],
+      "secondi": [
+        {
+          "line": "C",
+          "name": "Spezzatino di manzo",
+          "frozen": false
+        },
+        {
+          "line": "C",
+          "name": "Merluzzo alla livornese",
+          "frozen": false
+        },
+        {
+          "line": "V",
+          "name": "Lenticchie al pomodoro",
+          "frozen": false
+        },
+        {
+          "line": "NML",
+          "name": "Tortino patate e formaggio",
+          "frozen": false
+        },
+        {
+          "line": "PF",
+          "name": "Affettato misto: Prosciutto crudo e prosciutto cotto",
+          "frozen": false
+        }
+      ],
+      "contorni": [
+        {
+          "line": "C",
+          "name": "Fagiolini all’olio",
+          "frozen": true
+        },
+        {
+          "line": "C",
+          "name": "Carote prezzemolate",
+          "frozen": false
+        },
+        {
+          "line": "V",
+          "name": "Spinaci al burro",
+          "frozen": true
+        },
+        {
+          "line": "NML",
+          "name": "Patate lesse",
+          "frozen": false
+        },
+        {
+          "line": "PF",
+          "name": "Finocchi julienne e insalata a foglia",
+          "frozen": false
+        }
+      ]
+    },
+    {
+      "iso": "2026-12-17",
+      "dayName": "Giovedì",
+      "shortDate": "17 dic",
+      "notice": null,
+      "primi": [
         {
           "line": "C",
           "name": "Pasta al ragù",
           "frozen": false
         },
         {
-          "line": "V",
-          "name": "Risotto ai funghi",
+          "line": "C",
+          "name": "Risotto di piselli",
           "frozen": true
         },
         {
+          "line": "V",
+          "name": "Minestra di lenticchie",
+          "frozen": false
+        },
+        {
           "line": "M",
-          "name": "Zuppa di porri e patate",
+          "name": "Crema di carote",
           "frozen": false
         },
         {
           "line": "NML",
-          "name": "Cous cous alle verdure",
+          "name": "Gnocchi ai quattro formaggi",
+          "frozen": false
+        }
+      ],
+      "secondi": [
+        {
+          "line": "C",
+          "name": "Pollo al limone",
+          "frozen": false
+        },
+        {
+          "line": "C",
+          "name": "Frittata di verdure",
+          "frozen": false
+        },
+        {
+          "line": "V",
+          "name": "Polpettine di ceci",
+          "frozen": false
+        },
+        {
+          "line": "NML",
+          "name": "Rotolo mozzarella e verdure",
+          "frozen": false
+        },
+        {
+          "line": "PF",
+          "name": "Affettato misto: Speck e salame Milano",
+          "frozen": false
+        }
+      ],
+      "contorni": [
+        {
+          "line": "C",
+          "name": "Bieta all'olio",
+          "frozen": false
+        },
+        {
+          "line": "C",
+          "name": "Patate al forno",
+          "frozen": false
+        },
+        {
+          "line": "V",
+          "name": "Carote julienne",
+          "frozen": false
+        },
+        {
+          "line": "NML",
+          "name": "Piselli stufati",
+          "frozen": true
+        },
+        {
+          "line": "PF",
+          "name": "Insalata mista",
+          "frozen": false
+        }
+      ]
+    },
+    {
+      "iso": "2026-12-18",
+      "dayName": "Venerdì",
+      "shortDate": "18 dic",
+      "notice": null,
+      "primi": [
+        {
+          "line": "C",
+          "name": "Pasta all’amatriciana",
+          "frozen": false
+        },
+        {
+          "line": "C",
+          "name": "Pasta aglio olio e peperoncino",
+          "frozen": false
+        },
+        {
+          "line": "V",
+          "name": "Crema di fagioli",
+          "frozen": false
+        },
+        {
+          "line": "M",
+          "name": "Passato di verdura",
+          "frozen": true
+        },
+        {
+          "line": "NML",
+          "name": "Pasta capperi olive e pomodoro",
           "frozen": false
         }
       ],
@@ -752,397 +1106,49 @@
         },
         {
           "line": "C",
-          "name": "Petto di pollo ai ferri",
+          "name": "Petto di tacchino ai ferri",
           "frozen": false
         },
         {
           "line": "V",
-          "name": "Polpettine di lenticchie",
-          "frozen": false
+          "name": "Burger Vegetale",
+          "frozen": true
         },
         {
           "line": "NML",
-          "name": "Omelette al formaggio",
+          "name": "Polenta con formaggio fuso",
           "frozen": false
         },
         {
           "line": "PF",
-          "name": "Affettati misti: Prosciutto Crudo e Prosciutto Cotto",
+          "name": "Affettato misto: Prosciutto cotto e salame Milano",
           "frozen": false
         }
       ],
       "contorni": [
+        {
+          "line": "C",
+          "name": "Cavoletti di bruxelle gratinati",
+          "frozen": true
+        },
         {
           "line": "C",
           "name": "Patate in umido",
           "frozen": false
         },
         {
-          "line": "C",
-          "name": "Broccoli ripassati",
-          "frozen": false
-        },
-        {
           "line": "V",
-          "name": "Carote julienne",
-          "frozen": false
+          "name": "Fagiolini in umido",
+          "frozen": true
         },
         {
           "line": "NML",
-          "name": "Zucca al forno",
-          "frozen": false
+          "name": "Broccoli all’olio",
+          "frozen": true
         },
         {
           "line": "PF",
           "name": "Insalata a foglia e carote julienne",
-          "frozen": false
-        }
-      ]
-    },
-    {
-      "iso": "2026-12-08",
-      "dayName": "Martedì",
-      "shortDate": "8 dic",
-      "notice": null,
-      "primi": [
-        {
-          "line": "C",
-          "name": "Pasta speck e broccoli",
-          "frozen": true
-        },
-        {
-          "line": "C",
-          "name": "Pasta aglio olio e peperoncino",
-          "frozen": false
-        },
-        {
-          "line": "V",
-          "name": "Risotto ai quattro formaggi",
-          "frozen": false
-        },
-        {
-          "line": "M",
-          "name": "Crema di Piselli",
-          "frozen": true
-        },
-        {
-          "line": "NML",
-          "name": "Cannellone ricotta e spinaci",
-          "frozen": true
-        }
-      ],
-      "secondi": [
-        {
-          "line": "C",
-          "name": "Arrosto di tacchino alle erbe",
-          "frozen": false
-        },
-        {
-          "line": "C",
-          "name": "Cotoletta alla milanese",
-          "frozen": false
-        },
-        {
-          "line": "V",
-          "name": "Fagioli all’uccelletto",
-          "frozen": false
-        },
-        {
-          "line": "NML",
-          "name": "Sformatino di zucca",
-          "frozen": false
-        },
-        {
-          "line": "PF",
-          "name": "Affettati misti: Speck e Salame Milano",
-          "frozen": false
-        }
-      ],
-      "contorni": [
-        {
-          "line": "C",
-          "name": "Carote prezzemolate",
-          "frozen": false
-        },
-        {
-          "line": "C",
-          "name": "Patate al forno",
-          "frozen": false
-        },
-        {
-          "line": "V",
-          "name": "Spinaci in padella",
-          "frozen": true
-        },
-        {
-          "line": "NML",
-          "name": "Fagiolini al pomodoro",
-          "frozen": true
-        },
-        {
-          "line": "PF",
-          "name": "Finocchi julienne e insalata a foglia     NML   NutriMed Line (linea Mediterranea)",
-          "frozen": false
-        }
-      ]
-    },
-    {
-      "iso": "2026-12-09",
-      "dayName": "Mercoledì",
-      "shortDate": "9 dic",
-      "notice": null,
-      "primi": [
-        {
-          "line": "C",
-          "name": "Pasta zucca e salsiccia",
-          "frozen": false
-        },
-        {
-          "line": "C",
-          "name": "Risotto cozze e gamberi",
-          "frozen": true
-        },
-        {
-          "line": "V",
-          "name": "Gnocchi alla sorrentina",
-          "frozen": false
-        },
-        {
-          "line": "M",
-          "name": "Crema di carote",
-          "frozen": false
-        },
-        {
-          "line": "NML",
-          "name": "Pasta all’amatriciana",
-          "frozen": false
-        }
-      ],
-      "secondi": [
-        {
-          "line": "C",
-          "name": "Lonza alla salvia",
-          "frozen": false
-        },
-        {
-          "line": "C",
-          "name": "Salmone al forno",
-          "frozen": false
-        },
-        {
-          "line": "V",
-          "name": "Polpettine di ceci",
-          "frozen": true
-        },
-        {
-          "line": "NML",
-          "name": "Frittata di cipolle",
-          "frozen": false
-        },
-        {
-          "line": "PF",
-          "name": "Affettati misti: Prosciutto Cotto e Salame Milano",
-          "frozen": false
-        }
-      ],
-      "contorni": [
-        {
-          "line": "C",
-          "name": "Patate lesse",
-          "frozen": false
-        },
-        {
-          "line": "C",
-          "name": "Finocchi gratinati",
-          "frozen": true
-        },
-        {
-          "line": "V",
-          "name": "Cicoria ripassata",
-          "frozen": true
-        },
-        {
-          "line": "NML",
-          "name": "Radicchio al forno",
-          "frozen": false
-        },
-        {
-          "line": "PF",
-          "name": "Insalata mista",
-          "frozen": false
-        }
-      ]
-    },
-    {
-      "iso": "2026-12-10",
-      "dayName": "Giovedì",
-      "shortDate": "10 dic",
-      "notice": null,
-      "primi": [
-        {
-          "line": "C",
-          "name": "Spaghetti alla marinara",
-          "frozen": true
-        },
-        {
-          "line": "C",
-          "name": "Pasta al tonno",
-          "frozen": false
-        },
-        {
-          "line": "V",
-          "name": "Risotto con piselli",
-          "frozen": true
-        },
-        {
-          "line": "M",
-          "name": "Minestra di patate",
-          "frozen": false
-        },
-        {
-          "line": "C",
-          "name": "Pasta al ragù",
-          "frozen": false
-        }
-      ],
-      "secondi": [
-        {
-          "line": "C",
-          "name": "Cosce di pollo al forno",
-          "frozen": false
-        },
-        {
-          "line": "C",
-          "name": "Filetto di trota al forno",
-          "frozen": true
-        },
-        {
-          "line": "V",
-          "name": "Frittata con verdure",
-          "frozen": false
-        },
-        {
-          "line": "NML",
-          "name": "Torta salata zucca e funghi",
-          "frozen": true
-        },
-        {
-          "line": "PF",
-          "name": "Affettati misti: Prosciutto Crudo e Salame Milano",
-          "frozen": false
-        }
-      ],
-      "contorni": [
-        {
-          "line": "C",
-          "name": "Patate prezzemolate",
-          "frozen": false
-        },
-        {
-          "line": "C",
-          "name": "Fagiolini all’agro",
-          "frozen": true
-        },
-        {
-          "line": "V",
-          "name": "Piselli stufati",
-          "frozen": true
-        },
-        {
-          "line": "NML",
-          "name": "Cavolfiore gratinato",
-          "frozen": true
-        },
-        {
-          "line": "PF",
-          "name": "Insalatina a foglia e carote julienne",
-          "frozen": false
-        }
-      ]
-    },
-    {
-      "iso": "2026-12-11",
-      "dayName": "Venerdì",
-      "shortDate": "11 dic",
-      "notice": null,
-      "primi": [
-        {
-          "line": "C",
-          "name": "Pasta all’aglione",
-          "frozen": false
-        },
-        {
-          "line": "C",
-          "name": "Pasta al ragù",
-          "frozen": false
-        },
-        {
-          "line": "V",
-          "name": "Zuppa di ceci",
-          "frozen": false
-        },
-        {
-          "line": "M",
-          "name": "Crema di funghi",
-          "frozen": false
-        },
-        {
-          "line": "NML",
-          "name": "Tortellini panna e prosciutto",
-          "frozen": false
-        }
-      ],
-      "secondi": [
-        {
-          "line": "C",
-          "name": "Petto di pollo ai ferri",
-          "frozen": false
-        },
-        {
-          "line": "C",
-          "name": "Merluzzo alla livornese",
-          "frozen": true
-        },
-        {
-          "line": "V",
-          "name": "Tortino di patate e formaggio",
-          "frozen": false
-        },
-        {
-          "line": "NML",
-          "name": "Spezzatino di manzo",
-          "frozen": false
-        },
-        {
-          "line": "PF",
-          "name": "Affettati misti: Prosciutto Cotto e Speck",
-          "frozen": false
-        }
-      ],
-      "contorni": [
-        {
-          "line": "C",
-          "name": "Patate al forno",
-          "frozen": false
-        },
-        {
-          "line": "C",
-          "name": "Bieta all’olio",
-          "frozen": true
-        },
-        {
-          "line": "V",
-          "name": "Carote prezzemolate",
-          "frozen": false
-        },
-        {
-          "line": "NML",
-          "name": "Radicchio",
-          "frozen": false
-        },
-        {
-          "line": "PF",
-          "name": "Insalatina a foglia e finocchi julienne",
           "frozen": false
         }
       ]
@@ -1324,6 +1330,12 @@
     }
 
     function renderAll() {
+      if (MENU_DATA.title) {
+        document.getElementById("week-subtitle").textContent = MENU_DATA.title.replace(/&ugrave;/g, "ù");
+      }
+      if (MENU_DATA.pdfUrl) {
+        document.getElementById("pdf-link").href = MENU_DATA.pdfUrl;
+      }
       const day = MENU_DATA.days.find(d => d.iso === activeDayIso) || MENU_DATA.days[0];
       renderDays();
       renderTitleAndNotice(day);
@@ -1351,29 +1363,43 @@
       document.documentElement.setAttribute("data-theme", isDark ? "light" : "dark");
     });
 
+    function refreshMenu(manual = false) {
+      const btn = document.getElementById("refresh-btn");
+      if (manual && btn) btn.textContent = "Aggiorno...";
+      return fetch(`./menu_data.json?t=${Date.now()}`, { cache: "no-store" })
+        .then(r => (r.ok ? r.json() : null))
+        .then(fresh => {
+          if (!fresh || !Array.isArray(fresh.days) || !fresh.days.length) return;
+          const prevTitle = MENU_DATA.title;
+          Object.assign(MENU_DATA, fresh);
+          const nowIso = getTodayIso();
+          if (MENU_DATA.days.some(d => d.iso === nowIso)) {
+            activeDayIso = nowIso;
+          } else if (fresh.title !== prevTitle) {
+            activeDayIso = MENU_DATA.days[0].iso;
+          }
+          renderAll();
+        })
+        .catch(() => {})
+        .finally(() => {
+          if (manual && btn) {
+            btn.innerHTML = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg> Aggiorna`;
+          }
+        });
+    }
+
+    document.getElementById("refresh-btn").addEventListener("click", () => refreshMenu(true));
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible") refreshMenu(false);
+    });
+
     renderAll();
 
     if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("./sw.js").catch(() => {});
+      navigator.serviceWorker.register("./sw.js").then(reg => reg.update()).catch(() => {});
     }
 
-    fetch("./menu_data.json", { cache: "no-store" })
-      .then(r => (r.ok ? r.json() : null))
-      .then(fresh => {
-        if (!fresh || !Array.isArray(fresh.days) || !fresh.days.length) return;
-        Object.assign(MENU_DATA, fresh);
-        if (fresh.title) {
-          document.getElementById("week-subtitle").textContent = fresh.title.replace(/&ugrave;/g, "ù");
-        }
-        if (fresh.pdfUrl) {
-          document.getElementById("pdf-link").href = fresh.pdfUrl;
-        }
-        if (MENU_DATA.days.some(d => d.iso === todayIso)) {
-          activeDayIso = todayIso;
-        }
-        renderAll();
-      })
-      .catch(() => {});
+    refreshMenu(false);
   </script>
 </body>
 </html>

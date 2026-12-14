@@ -1,4 +1,4 @@
-const CACHE_NAME = "mensa-rizzi-v2";
+const CACHE_NAME = "mensa-rizzi-v3";
 const ASSETS = ["./", "./index.html", "./menu_data.json", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", (event) => {
@@ -20,9 +20,9 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
 
-  // Network-first per avere sempre il menu aggiornato, con fallback cache offline
+  // Network-first bypassando la HTTP cache per avere sempre l'ultimo menù
   event.respondWith(
-    fetch(event.request)
+    fetch(event.request, { cache: "no-cache" })
       .then((response) => {
         if (response.ok) {
           const clone = response.clone();

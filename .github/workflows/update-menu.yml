@@ -2,8 +2,11 @@ name: Aggiorna Menù Mensa Rizzi
 
 on:
   schedule:
-    # Ogni lunedì e martedì alle 06:00 UTC (07:00/08:00 ora italiana)
-    - cron: "0 6 * * 1,2"
+    # Lunedì e martedì ogni 2 ore (copre qualsiasi orario di pubblicazione ARDiS)
+    - cron: "0 */2 * * 1,2"
+    # Mercoledì-venerdì alle 08:00 UTC e domenica sera alle 18:00 UTC
+    - cron: "0 8 * * 3-5"
+    - cron: "0 18 * * 0"
   workflow_dispatch:
 
 permissions:
